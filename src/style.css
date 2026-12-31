@@ -219,3 +219,121 @@ footer strong {
   .verse-arabic { font-size: 27px; }
   .surah-arabic { font-size: 20px; }
 }
+
+/* Mushaf Book Reader */
+.book-reader {
+  max-width: 760px;
+  margin: auto;
+  padding: 12px;
+  color: #253b2b;
+}
+
+.book-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px;
+  background: #103b29;
+  color: #f5e7b5;
+  border-radius: 12px;
+}
+
+.book-toolbar button,
+.page-navigation button {
+  border: 1px solid #b99a50;
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #d6b968;
+  color: #173522;
+  font-weight: bold;
+}
+
+.mushaf-page {
+  margin: 15px auto;
+  padding: 24px 20px;
+  min-height: 75vh;
+  background: #fff9e9;
+  color: #253522;
+  border: 5px double #b89a51;
+  border-radius: 5px;
+  box-shadow: 0 5px 22px #0003;
+}
+
+.page-ornament {
+  text-align: center;
+  color: #94752e;
+  font-size: 23px;
+  padding: 10px;
+  border-bottom: 1px solid #c6aa69;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #795e26;
+  font-weight: bold;
+  padding: 13px 4px;
+}
+
+.page-verse {
+  padding: 9px 3px;
+  border-bottom: 1px solid #e8dfc8;
+}
+
+.page-arabic {
+  font-family: serif;
+  font-size: 27px;
+  line-height: 2.1;
+  text-align: right;
+  color: #182d20;
+}
+
+.ayah-mark {
+  display: inline-block;
+  color: #99752e;
+  font-size: 16px;
+  padding: 0 4px;
+}
+
+.page-bengali {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #55472e;
+  text-align: left;
+  margin: 8px 0 2px;
+}
+
+.page-footer {
+  text-align: center;
+  color: #8a6e32;
+  padding-top: 18px;
+  font-weight: bold;
+}
+
+.page-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0 20px;
+}
+
+.page-navigation button:disabled {
+  opacity: .4;
+}
+
+@media (max-width: 480px) {
+  .mushaf-page {
+    padding: 16px 12px;
+    min-height: 70vh;
+  }
+  .page-arabic {
+    font-size: 25px;
+  }
+  .page-bengali {
+    font-size: 14px;
+  }
+}

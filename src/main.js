@@ -3,6 +3,7 @@ import './style.css';
 const app = document.querySelector('#app');
 
 let quranData = [];
+let pagesData = [];
 let currentSurah = null;
 
 async function loadQuran() {
@@ -10,6 +11,9 @@ async function loadQuran() {
     const response = await fetch('/data/quran.json');
     if (!response.ok) throw new Error('Quran data not found');
     quranData = await response.json();
+    const pageResponse = await fetch('/data/pages.json');
+    if (!pageResponse.ok) throw new Error('Page data not found');
+    pagesData = await pageResponse.json();
     showHome();
   } catch (error) {
     app.innerHTML = '<main class="home"><h2>ডেটা লোড হয়নি</h2><p>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p></main>';
@@ -56,7 +60,7 @@ function showHome() {
     </main>
   `;
 
-  document.querySelector('#quranBtn').addEventListener('click', showSurahList);
+  document.querySelector('#quranBtn').addEventListener('click', () => showBookPage(1));
   document.querySelector('#qaidaBtn').addEventListener('click', () => {
     alert('নূরানী কায়দা বিভাগ তৈরি করা হচ্ছে।');
   });
@@ -124,6 +128,55 @@ function showSurah(index) {
 
   document.querySelector('#backList').addEventListener('click', showSurahList);
   document.querySelector('#bottomBack').addEventListener('click', showSurahList);
+}
+
+
+function showBookPage(pageNo) {
+  const page = pagesData[pageNo - 1];
+  if (!page) return;
+
+  const first = page.verses[0];
+  const last = page.verses[page.verses.length - 1];
+
+  app.innerHTML = `
+    <main class="book-reader">
+      <header class="book-toolbar">
+        <button id="bookHome">⌂ হোম</button>
+        <strong>পবিত্র আল-কুরআন শরীফ</strong>
+        <span>পৃষ্ঠা ${page.page} / ৬০৪</span>
+      </header>
+
+      <section class="mushaf-page">
+        <div class="page-ornament">۞ الْقُرْآنُ الْكَرِيمُ ۞</div>
+        <div class="page-heading">
+          <span>সূরা ${first.surah_name}</span>
+          <span>${first.surah_transliteration}</span>
+        </div>
+
+        <div class="page-verses">
+          ${page.verses.map(v => `
+            <article class="page-verse">
+              <div class="page-arabic" dir="rtl">${v.arabic}
+                <span class="ayah-mark">۞${v.ayah}</span>
+              </div>
+              <p class="page-bengali">${v.translation_bn}</p>
+            </article>
+          `).join('')}
+        </div>
+
+        <div class="page-footer">— ${page.page} —</div>
+      </section>
+
+      <nav class="page-navigation">
+        <button id="previousPage" ${pageNo === 1 ? 'disabled' : ''}>← আগের পৃষ্ঠা</button>
+        <button id="nextPage" ${pageNo === 604 ? 'disabled' : ''}>পরের পৃষ্ঠা →</button>
+      </nav>
+    </main>
+  `;
+
+  document.querySelector('#bookHome').addEventListener('click', showHome);
+  document.querySelector('#previousPage').addEventListener('click', () => showBookPage(pageNo - 1));
+  document.querySelector('#nextPage').addEventListener('click', () => showBookPage(pageNo + 1));
 }
 
 loadQuran();
