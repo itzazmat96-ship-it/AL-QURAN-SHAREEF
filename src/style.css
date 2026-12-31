@@ -91,3 +91,131 @@ footer strong {
   color: #e5c77c;
   letter-spacing: 2px;
 }
+
+/* Quran Reader */
+.reader {
+  width: min(100%, 760px);
+  margin: auto;
+  padding: 18px;
+  color: #f5edcf;
+}
+
+.reader-head {
+  text-align: center;
+  padding: 24px 12px;
+  background: linear-gradient(145deg, #123d2c, #071b15);
+  border: 1px solid #c5a451;
+  border-radius: 18px;
+  margin-bottom: 18px;
+}
+
+.reader-head h2 {
+  color: #e5c36b;
+  margin: 18px 0 8px;
+}
+
+.reader-head button,
+.bottom-back {
+  background: #b99643;
+  color: #10251a;
+  border: 0;
+  padding: 11px 18px;
+  border-radius: 9px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.surah-list {
+  display: grid;
+  gap: 10px;
+}
+
+.surah-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
+  padding: 15px;
+  background: #102b20;
+  color: #f5edcf;
+  border: 1px solid #9d803c;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.surah-number {
+  min-width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c5a451;
+  color: #10251a;
+  font-weight: bold;
+}
+
+.surah-info {
+  display: grid;
+  gap: 5px;
+  flex: 1;
+}
+
+.surah-info small {
+  color: #c7c1a8;
+}
+
+.surah-arabic {
+  font-size: 23px;
+  color: #e5c36b;
+}
+
+.verse {
+  background: #102b20;
+  border: 1px solid #92783c;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+}
+
+.verse-number {
+  color: #dfbd65;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.verse-arabic {
+  font-family: serif;
+  font-size: 30px;
+  line-height: 2.1;
+  text-align: right;
+  color: #fff4d2;
+  padding: 8px 0 18px;
+}
+
+.translation-label {
+  color: #dfbd65;
+  font-size: 14px;
+  font-weight: bold;
+  border-top: 1px solid #756536;
+  padding-top: 15px;
+}
+
+.verse-translation {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #eee8d7;
+  margin-bottom: 0;
+}
+
+.bottom-back {
+  display: block;
+  margin: 25px auto;
+}
+
+@media (max-width: 480px) {
+  .reader { padding: 12px; }
+  .verse { padding: 15px; }
+  .verse-arabic { font-size: 27px; }
+  .surah-arabic { font-size: 20px; }
+}
