@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Hind Siliguri', sans-serif;
+  background: #071c15;
+  color: #f8f2df;
+}
+
+.home {
+  width: min(100%, 520px);
+  margin: auto;
+  padding: 22px 17px;
+}
+
+.top {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo {
+  font-size: 48px;
+  color: #e5c77c;
+}
+
+h1 {
+  color: #e5c77c;
+  font-size: 25px;
+  margin: 10px 0;
+}
+
+.top p,
+.book p,
+footer p {
+  color: #b9cbbf;
+}
+
+.welcome {
+  text-align: center;
+  padding: 28px 12px;
+  border: 1px solid #a78b4e;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #164b35, #0b2a1d);
+}
+
+.arabic,
+.symbol {
+  font-size: 35px;
+  color: #f1d58f;
+  direction: rtl;
+}
+
+.books {
+  display: grid;
+  gap: 17px;
+  margin-top: 22px;
+}
+
+.book {
+  padding: 22px;
+  border-radius: 16px;
+  border: 1px solid #a78b4e;
+  background: #103727;
+}
+
+.book h2 {
+  color: #f1d58f;
+}
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px;
+  background: #e5c77c;
+  color: #173524;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 10px;
+}
+
+footer strong {
+  color: #e5c77c;
+  letter-spacing: 2px;
+}
