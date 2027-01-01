@@ -382,3 +382,569 @@ footer strong {
   font-size: 13px;
   color: #173b2c;
 }
+
+/* AL-QURAN SHAREEF - Royal 3D Theme */
+:root {
+  --royal-green: #0c3828;
+  --royal-gold: #e8ce87;
+  --royal-white: #fffdf2;
+  --royal-cyan: #8bded0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #20543b 0%, transparent 48%),
+    linear-gradient(145deg, #061a13, #102e22 55%, #071b15);
+}
+
+.home {
+  position: relative;
+  isolation: isolate;
+}
+
+.top {
+  animation: royalEnter 1.2s ease both;
+}
+
+.logo {
+  text-shadow: 0 0 18px #e8ce8790;
+  animation: softGlow 3s ease-in-out infinite alternate;
+}
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #164c35, #0b2b20, #183f35);
+  box-shadow: 0 12px 35px #0005, inset 0 0 25px #e8ce8712;
+  animation: royalEnter 1.4s ease both;
+}
+
+.welcome::before {
+  content: "";
+  position: absolute;
+  top: -80%;
+  left: -45%;
+  width: 35%;
+  height: 260%;
+  background: linear-gradient(90deg, transparent, #fff5c52b, transparent);
+  transform: rotate(25deg);
+  animation: lightSweep 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.book {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 9px 24px #0004, inset 0 1px #ffffff12;
+  transition: transform .25s ease, border-color .25s ease;
+}
+
+.book:active {
+  transform: scale(.98);
+}
+
+.book:hover {
+  border-color: var(--royal-white);
+}
+
+.book button,
+.reader button,
+.book-toolbar button,
+.page-navigation button {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.book button:active,
+.reader button:active {
+  transform: scale(.97);
+  box-shadow: 0 0 18px #e8ce8760;
+}
+
+.book-reader .mushaf-page {
+  position: relative;
+  overflow: hidden;
+  border: 5px double #b89a51;
+  box-shadow: 0 12px 35px #0005, inset 0 0 22px #b89a511c;
+}
+
+.page-ornament {
+  text-shadow: 0 0 12px #c6aa6950;
+}
+
+@keyframes royalEnter {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes softGlow {
+  from { text-shadow: 0 0 5px #e8ce8740; }
+  to { text-shadow: 0 0 20px #e8ce87a0; }
+}
+
+@keyframes lightSweep {
+  0%, 15% { left: -50%; }
+  65%, 100% { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* 3D OPEN QURAN BOOK */
+.book-stage {
+  perspective: 900px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto 20px;
+}
+
+.book-3d {
+  position: relative;
+  width: 245px;
+  height: 145px;
+  display: flex;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 15px 12px #0008);
+  animation: bookFloat 4s ease-in-out infinite;
+}
+
+.book-cover {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(145deg, #e8ce87, #94752e);
+  border: 3px solid #f8e5a8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px #593d15;
+}
+
+.book-cover.left {
+  border-radius: 8px 2px 2px 8px;
+  transform-origin: right center;
+  animation: leftPageOpen 5s ease-in-out infinite alternate;
+}
+
+.book-cover.right {
+  border-radius: 2px 8px 8px 2px;
+  transform-origin: left center;
+  animation: rightPageOpen 5s ease-in-out infinite alternate;
+}
+
+.book-cover span {
+  color: #17432e;
+  font-family: serif;
+  font-size: 29px;
+  text-shadow: 0 1px #fff4;
+}
+
+.book-spine {
+  position: absolute;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(90deg, #75551e, #f8e5a8, #75551e);
+  z-index: 2;
+}
+
+.book-stage::before,
+.book-stage::after {
+  content: "✦";
+  position: absolute;
+  color: #f1d58f;
+  font-size: 19px;
+  animation: sparkle 2.5s ease-in-out infinite alternate;
+}
+
+.book-stage::before {
+  margin: -115px 0 0 -125px;
+}
+
+.book-stage::after {
+  margin: 95px 0 0 125px;
+  animation-delay: 1s;
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: translateY(0) rotateX(5deg); }
+  50% { transform: translateY(-7px) rotateX(0deg); }
+}
+
+@keyframes leftPageOpen {
+  from { transform: rotateY(-13deg); }
+  to { transform: rotateY(-3deg); }
+}
+
+@keyframes rightPageOpen {
+  from { transform: rotateY(13deg); }
+  to { transform: rotateY(3deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.arabic-ribbon {
+  overflow: hidden;
+  white-space: nowrap;
+  color: #f1d58f;
+  direction: rtl;
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #b99a5055;
+  border-bottom: 1px solid #b99a5055;
+}
+
+.arabic-ribbon span {
+  display: inline-block;
+  animation: ribbonMove 18s linear infinite;
+}
+
+@keyframes ribbonMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* PROPHETS ROYAL READER */
+.reader {
+  background:
+    radial-gradient(ellipse at top, #174b35, transparent 55%),
+    linear-gradient(145deg, #061a13, #102e22);
+  min-height: 100vh;
+}
+
+.reader-head {
+  border-bottom: 1px solid #e8ce8755;
+  padding-bottom: 18px;
+}
+
+.reader-head h2 {
+  color: #f1d58f;
+  text-shadow: 0 0 12px #e8ce8740;
+}
+
+.surah-item {
+  background: linear-gradient(135deg, #17442f, #0b291e);
+  border: 1px solid #c6a85b66;
+  border-radius: 13px;
+  margin-bottom: 10px;
+  box-shadow: 0 5px 15px #0003;
+}
+
+.surah-item:active {
+  border-color: #f1d58f;
+  transform: scale(.98);
+}
+
+.surah-number {
+  color: #f1d58f;
+  font-weight: 700;
+}
+
+.surah-info strong {
+  color: #fffdf2;
+}
+
+.surah-info small {
+  color: #c9d8c9;
+}
+
+.surah-arabic {
+  color: #f1d58f;
+  font-size: 20px;
+}
+
+.reader .welcome {
+  border: 1px solid #d5b76b88;
+  border-radius: 16px;
+  padding: 24px 18px;
+  color: #fffdf2;
+  line-height: 1.9;
+  box-shadow: 0 12px 30px #0005;
+}
+
+.reader .welcome h2 {
+  color: #f1d58f;
+  text-align: center;
+}
+
+.reader .welcome p {
+  color: #fffdf2;
+}
+
+#prophetBack,
+#prophetsHome {
+  background: linear-gradient(135deg, #e8ce87, #ad893d);
+  color: #102e22;
+  border: 1px solid #f8e5a8;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 700;
+}
+
+
+/* PROPHET PAGE NAVIGATION */
+.prophet-navigation {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  margin: 22px 0;
+}
+
+.prophet-navigation button {
+  flex: 1;
+  padding: 14px 8px;
+  border: 1px solid #f1d58f;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f1d58f, #ad893d);
+  color: #102e22;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 5px 16px #0005;
+}
+
+.prophet-navigation button:disabled {
+  opacity: .35;
+  box-shadow: none;
+}
+
+
+/* 3D OPEN QURAN BOOK */
+.book-stage {
+  perspective: 900px;
+  height: 190px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto 20px;
+}
+
+.book-3d {
+  position: relative;
+  width: 245px;
+  height: 145px;
+  display: flex;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 15px 12px #0008);
+  animation: bookFloat 4s ease-in-out infinite;
+}
+
+.book-cover {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(145deg, #e8ce87, #94752e);
+  border: 3px solid #f8e5a8;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px #593d15;
+}
+
+.book-cover.left {
+  border-radius: 8px 2px 2px 8px;
+  transform-origin: right center;
+  animation: leftPageOpen 5s ease-in-out infinite alternate;
+}
+
+.book-cover.right {
+  border-radius: 2px 8px 8px 2px;
+  transform-origin: left center;
+  animation: rightPageOpen 5s ease-in-out infinite alternate;
+}
+
+.book-cover span {
+  color: #17432e;
+  font-family: serif;
+  font-size: 29px;
+  text-shadow: 0 1px #fff4;
+}
+
+.book-spine {
+  position: absolute;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 100%;
+  background: linear-gradient(90deg, #75551e, #f8e5a8, #75551e);
+  z-index: 2;
+}
+
+.book-stage::before,
+.book-stage::after {
+  content: "✦";
+  position: absolute;
+  color: #f1d58f;
+  font-size: 19px;
+  animation: sparkle 2.5s ease-in-out infinite alternate;
+}
+
+.book-stage::before {
+  margin: -115px 0 0 -125px;
+}
+
+.book-stage::after {
+  margin: 95px 0 0 125px;
+  animation-delay: 1s;
+}
+
+@keyframes bookFloat {
+  0%, 100% { transform: translateY(0) rotateX(5deg); }
+  50% { transform: translateY(-7px) rotateX(0deg); }
+}
+
+@keyframes leftPageOpen {
+  from { transform: rotateY(-13deg); }
+  to { transform: rotateY(-3deg); }
+}
+
+@keyframes rightPageOpen {
+  from { transform: rotateY(13deg); }
+  to { transform: rotateY(3deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .25; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.arabic-ribbon {
+  overflow: hidden;
+  white-space: nowrap;
+  color: #f1d58f;
+  direction: rtl;
+  text-align: center;
+  padding: 10px 0;
+  border-top: 1px solid #b99a5055;
+  border-bottom: 1px solid #b99a5055;
+}
+
+.arabic-ribbon span {
+  display: inline-block;
+  animation: ribbonMove 18s linear infinite;
+}
+
+@keyframes ribbonMove {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+/* PREMIUM ISLAMIC CINEMATIC EFFECT */
+.home {
+  overflow: hidden;
+  border: 1px solid #c9a64d55;
+  box-shadow: inset 0 0 45px #d5a93612;
+}
+
+.home::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #d9b85c70;
+  border-radius: 18px;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    #f9e6a044 48%,
+    transparent 70%
+  );
+  background-size: 250% 100%;
+  animation: borderShine 5s linear infinite;
+}
+
+.book-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.book-stage::before {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #e8ce8755;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #e8ce8730,
+              inset 0 0 18px #e8ce8720;
+  animation: orbitGlow 8s linear infinite;
+}
+
+.book-stage::after {
+  content: "☾";
+  position: absolute;
+  top: -15px;
+  right: calc(50% - 100px);
+  color: #ffdf83;
+  font-size: 38px;
+  text-shadow: 0 0 12px #f5ce61,
+               0 0 30px #e8ce87;
+  animation: moonGlow 3s ease-in-out infinite alternate;
+}
+
+.book-3d {
+  filter: drop-shadow(0 0 12px #e8ce8755)
+          drop-shadow(0 18px 15px #0009);
+}
+
+.book-cover {
+  background:
+    linear-gradient(145deg, #fff0b7, #c69b3f 45%, #76531c);
+  box-shadow: inset 0 0 20px #593d15,
+              0 0 12px #e8ce8740;
+}
+
+.book-cover.left {
+  animation: leftPageOpen 4s ease-in-out infinite alternate;
+}
+
+.book-cover.right {
+  animation: rightPageOpen 4s ease-in-out infinite alternate;
+}
+
+.welcome {
+  border: 1px solid #e8ce8766;
+  box-shadow: 0 0 25px #e8ce8720,
+              inset 0 0 25px #e8ce8715;
+}
+
+.welcome h2 {
+  color: #f5d98d;
+  text-shadow: 0 0 12px #e8ce8760;
+  animation: titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderShine {
+  from { background-position: 150% 0; }
+  to { background-position: -150% 0; }
+}
+
+@keyframes orbitGlow {
+  from { transform: rotate(0deg) scale(.9); }
+  to { transform: rotate(360deg) scale(1.08); }
+}
+
+@keyframes moonGlow {
+  from { filter: brightness(.8); transform: translateY(0); }
+  to { filter: brightness(1.5); transform: translateY(-5px); }
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 5px #e8ce8740; }
+  to { text-shadow: 0 0 20px #e8ce87b0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home::before,
+  .book-stage::before,
+  .book-stage::after,
+  .book-3d,
+  .book-cover,
+  .welcome h2 {
+    animation: none !important;
+  }
+}

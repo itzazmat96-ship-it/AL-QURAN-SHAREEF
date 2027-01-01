@@ -5,6 +5,7 @@ const app = document.querySelector('#app');
 let quranData = [];
 let pagesData = [];
 let qaidaLessons = [];
+let prophetsData = [];
 let currentSurah = null;
 
 async function loadQuran() {
@@ -18,6 +19,9 @@ async function loadQuran() {
       const qaidaResponse = await fetch('/data/qaida/lessons.json');
       if (!qaidaResponse.ok) throw new Error('Qaida data not found');
       qaidaLessons = await qaidaResponse.json();
+    const prophetsResponse = await fetch('/data/prophets.json');
+    if (!prophetsResponse.ok) throw new Error('Prophets data not found');
+    prophetsData = await prophetsResponse.json();
     showHome();
   } catch (error) {
     app.innerHTML = '<main class="home"><h2>ডেটা লোড হয়নি</h2><p>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p></main>';
@@ -34,6 +38,16 @@ function showHome() {
         <h1>পবিত্র আল-কুরআন শরীফ</h1>
         <p>নূরানী শিক্ষা থেকে কোরআন পাঠ</p>
       </header>
+
+      <section class="book-stage" aria-label="সাজসজ্জার খোলা বই">
+        <div class="book-3d">
+          <div class="book-cover left"><span>﷽</span></div>
+          <div class="book-cover right"><span>۞</span></div>
+          <div class="book-spine"></div>
+        </div>
+      </section>
+
+      <div class="arabic-ribbon"><span>سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ</span></div>
 
       <section class="welcome">
         <div class="arabic">الْقُرْآنُ الْكَرِيمُ</div>
@@ -55,6 +69,12 @@ function showHome() {
           <p>সম্পূর্ণ ৩০ পারা ও ১১৪টি সূরা</p>
           <button id="quranBtn">কোরআন পড়ুন</button>
         </article>
+        <article class="book" id="prophets">
+          <div class="symbol">الأنبياء</div>
+          <h2>নবীদের জীবনকাহিনী</h2>
+          <p>কোরআনে নাম উল্লেখিত ২৫ জন নবীর পরিচয় ও শিক্ষা</p>
+          <button id="prophetsBtn">কাহিনী পড়ুন</button>
+        </article>
       </section>
 
       <footer>
@@ -66,6 +86,74 @@ function showHome() {
 
   document.querySelector('#quranBtn').addEventListener('click', () => showBookPage(1));
   document.querySelector('#qaidaBtn').addEventListener('click', showQaidaList);
+  document.querySelector('#prophetsBtn').addEventListener('click', showProphetsList);
+}
+
+
+function showProphetsList() {
+  app.innerHTML = `
+    <main class="reader">
+      <header class="reader-head">
+        <button id="prophetsHome">← হোম</button>
+        <h2>নবীদের জীবনকাহিনী</h2>
+        <p>কোরআনে নাম উল্লেখিত নবীগণ</p>
+      </header>
+      <section class="surah-list">
+        ${prophetsData.map(prophet => `
+          <button class="surah-item" data-prophet="${prophet.id}">
+            <span class="surah-number">${prophet.id}</span>
+            <span class="surah-info">
+              <strong>${prophet.name_bn}</strong>
+              <small>${prophet.ref}</small>
+            </span>
+            <span class="surah-arabic">${prophet.name_ar}</span>
+          </button>
+        `).join('')}
+      </section>
+    </main>
+  `;
+
+  document.querySelector('#prophetsHome').addEventListener('click', showHome);
+  document.querySelectorAll('[data-prophet]').forEach(button => {
+    button.addEventListener('click', () => {
+      showProphetDetail(Number(button.dataset.prophet));
+    });
+  });
+}
+
+function showProphetDetail(id) {
+  const prophet = prophetsData.find(item => item.id === id);
+  if (!prophet) return showProphetsList();
+
+  app.innerHTML = `
+    <main class="reader">
+      <header class="reader-head">
+        <button id="prophetBack">← নবীদের তালিকা</button>
+        <h2>${prophet.name_bn}</h2>
+        <p class="arabic">${prophet.name_ar}</p>
+      </header>
+      <section class="welcome">
+        <h2>${prophet.name_bn}</h2>
+        <p>${prophet.story_bn}</p>
+        ${prophet.event_bn ? `<h3>বিশেষ ঘটনা</h3><p>${prophet.event_bn}</p>` : ''}
+        ${prophet.lesson_bn ? `<h3>শিক্ষণীয় বিষয়</h3><p>${prophet.lesson_bn}</p>` : ''}
+        <p><strong>কোরআনের রেফারেন্স:</strong></p>
+        <p>${prophet.ref}</p>
+      </section>
+      <nav class="prophet-navigation">
+        <button id="prevProphet" ${id <= 1 ? 'disabled' : ''}>← আগের নবী</button>
+        <button id="nextProphet" ${id >= prophetsData.length ? 'disabled' : ''}>পরের নবী →</button>
+      </nav>
+      <footer>
+        <p>কোরআনের আলোকে নবীদের শিক্ষা</p>
+        <strong>MR KING AZMAT</strong>
+      </footer>
+    </main>
+  `;
+
+  document.querySelector('#prophetBack').addEventListener('click', showProphetsList);
+  document.querySelector('#prevProphet')?.addEventListener('click', () => showProphetDetail(id - 1));
+  document.querySelector('#nextProphet')?.addEventListener('click', () => showProphetDetail(id + 1));
 }
 
 
