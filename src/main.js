@@ -4,6 +4,7 @@ const app = document.querySelector('#app');
 
 let quranData = [];
 let pagesData = [];
+let qaidaLessons = [];
 let currentSurah = null;
 
 async function loadQuran() {
@@ -14,6 +15,9 @@ async function loadQuran() {
     const pageResponse = await fetch('/data/pages.json');
     if (!pageResponse.ok) throw new Error('Page data not found');
     pagesData = await pageResponse.json();
+      const qaidaResponse = await fetch('/data/qaida/lessons.json');
+      if (!qaidaResponse.ok) throw new Error('Qaida data not found');
+      qaidaLessons = await qaidaResponse.json();
     showHome();
   } catch (error) {
     app.innerHTML = '<main class="home"><h2>ডেটা লোড হয়নি</h2><p>ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।</p></main>';
@@ -61,9 +65,100 @@ function showHome() {
   `;
 
   document.querySelector('#quranBtn').addEventListener('click', () => showBookPage(1));
-  document.querySelector('#qaidaBtn').addEventListener('click', () => {
-    alert('নূরানী কায়দা বিভাগ তৈরি করা হচ্ছে।');
+  document.querySelector('#qaidaBtn').addEventListener('click', showQaidaList);
+}
+
+
+function showQaidaList() {
+  app.innerHTML = `
+    <main class="reader">
+      <header class="reader-head">
+        <button id="qaidaHome">← হোম</button>
+        <h2>নূরানী কায়দা</h2>
+        <p>মৌলিক শিক্ষা থেকে তাজবিদ</p>
+      </header>
+      <section class="surah-list">
+        ${qaidaLessons.map(lesson => `
+          <button class="surah-item" data-lesson="${lesson.id}">
+            <span class="surah-number">${lesson.id}</span>
+            <span class="surah-info">
+              <strong>${lesson.title_bn}</strong>
+              <small>${lesson.title_ur || ''}</small>
+            </span>
+            <span class="surah-arabic">ا ب ت</span>
+          </button>
+        `).join('')}
+      </section>
+    </main>
+  `;
+  document.querySelector('#qaidaHome').addEventListener('click', showHome);
+  document.querySelectorAll('[data-lesson]').forEach(button => {
+    button.addEventListener('click', () => {
+      showQaidaLesson(Number(button.dataset.lesson));
+    });
   });
+}
+
+function showQaidaLesson(id) {
+  const lesson = qaidaLessons.find(item => Number(item.id) === id);
+  if (!lesson) return;
+
+  const examples = lesson.examples || [];
+  const letters = lesson.letters || [];
+
+  app.innerHTML = `
+    <main class="reader">
+      <header class="reader-head">
+        <button id="qaidaBack">← পাঠের তালিকা</button>
+        <h2>${lesson.title_bn}</h2>
+        <p>${lesson.title_ur || ''}</p>
+      </header>
+      <section class="mushaf-page">
+        <h3>${lesson.title_bn}</h3>
+        <p>${lesson.description_bn || ''}</p>
+        <p>${lesson.explanation_bn || ''}</p>
+        ${letters.length ? `
+          <div class="qaida-examples">
+            ${letters.map(item => `
+              <div class="qaida-example">
+                <strong dir="rtl">${item.ar || item.letter || ''}</strong>
+                <span>${item.bn || ''}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${examples.length ? `
+          <div class="qaida-examples">
+            ${examples.map(item => `
+              <div class="qaida-example">
+                <strong class="qaida-arabic" dir="rtl">${item.arabic || item.ar || item.letter || ''}</strong>
+                ${item.start ? `
+                  <div class="qaida-shapes" dir="rtl">
+                    <span>শুরু: ${item.start}</span>
+                    <span>মাঝে: ${item.middle}</span>
+                    <span>শেষ: ${item.end}</span>
+                  </div>
+                ` : ''}
+                <span>${item.bn || item.name_bn || item.reading_bn || ''}</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+        <p>${lesson.note_bn || ''}</p>
+        <h3>অনুশীলন</h3>
+        <p>${lesson.exercise_bn || 'শিক্ষকের কাছে শুনে ধীরে ধীরে অনুশীলন করো।'}</p>
+        <p dir="rtl">${lesson.exercise_ur || ''}</p>
+      </section>
+      <div class="page-navigation">
+        <button id="qaidaPrev" ${id <= 1 ? 'disabled' : ''}>← আগের পাঠ</button>
+        <button id="qaidaNext" ${id >= qaidaLessons.length ? 'disabled' : ''}>পরের পাঠ →</button>
+      </div>
+    </main>
+  `;
+
+  document.querySelector('#qaidaBack').addEventListener('click', showQaidaList);
+  document.querySelector('#qaidaPrev').addEventListener('click', () => showQaidaLesson(id - 1));
+  document.querySelector('#qaidaNext').addEventListener('click', () => showQaidaLesson(id + 1));
 }
 
 function showSurahList() {

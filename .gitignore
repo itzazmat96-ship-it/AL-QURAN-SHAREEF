@@ -3,3 +3,6 @@ dist
 .DS_Store
 android/.gradle
 android/local.properties
+
+# Local Noorani Qaida reference files
+references/

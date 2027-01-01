@@ -337,3 +337,48 @@ footer strong {
     font-size: 14px;
   }
 }
+
+/* Noorani Qaida lesson cards */
+.qaida-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.qaida-example {
+  background: #fffdf4;
+  border: 1px solid #d7bd78;
+  border-radius: 12px;
+  padding: 14px 8px;
+  text-align: center;
+  color: #173b2c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.qaida-arabic {
+  font-family: serif;
+  font-size: 36px;
+  line-height: 1.7;
+  color: #153e2d;
+  font-weight: 700;
+}
+.qaida-example > span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.qaida-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  direction: rtl;
+}
+.qaida-shapes span {
+  background: #e9dfc1;
+  border-radius: 6px;
+  padding: 5px;
+  font-size: 13px;
+  color: #173b2c;
+}
